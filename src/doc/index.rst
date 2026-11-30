@@ -8,7 +8,7 @@ Appraising source binding for agent context
 Abstract
 --------
 
-This contribution is input to WG1 Deliverable 2. It proposes paired appraisal
+This contribution is input to WG2 Deliverable 2. It proposes paired appraisal
 cases in which an agent receives identical model-visible content, while the
 evidence about the source resolved by the runtime differs. Case A has only an
 application-supplied document identifier and local receipt. Case B has an
@@ -42,7 +42,7 @@ History
       - Appraising source binding for agent context
       - 30 November 2026
       - TIDA
-      - WG1 CDRA
+      - WG2 IBEA
 
 Authors
 -------
@@ -78,8 +78,8 @@ Foreword
 --------
 
 This document is offered as a new-work-item contribution to FG-TIDA. Its
-declared target is WG1, Continuous and Dynamic Remote Attestation for Agentic
-AI (CDRA), and its purpose is to provide input to Deliverable 2.
+declared target is WG2, Identity, Behaviour and Enforcement for Agentic AI
+(IBEA), and its purpose is to provide input to Deliverable 2.
 
 The local RBX reproduction supports only the observation that identical
 model-visible content can be accompanied by different application-supplied

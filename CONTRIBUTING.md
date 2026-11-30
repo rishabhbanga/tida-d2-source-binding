@@ -1,6 +1,6 @@
 # Contributing to this proposed TIDA work item
 
-This repository contains RST source for the proposed FG-TIDA WG1 Deliverable
+This repository contains RST source for the proposed FG-TIDA WG2 Deliverable
 2 contribution **D2 input: Appraising source binding for agent context**.
 
 ## Build locally
@@ -25,7 +25,7 @@ The entry document is `src/doc/index.rst`. Generated output belongs in
 
 ## Review and submission
 
-This is a new-work-item contribution, not an adopted WG1 work item. Review
+This is a new-work-item contribution, not an adopted WG2 work item. Review
 changes locally, commit the exact source snapshot, and use the full commit SHA
-when submitting through the TIDA DataTracker. The declared target is WG1 CDRA;
-WG1 and the plenary determine dispatch and adoption.
+when submitting through the TIDA DataTracker. The declared target is WG2 IBEA;
+WG2 and the plenary determine dispatch and adoption.

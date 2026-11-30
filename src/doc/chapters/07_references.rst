@@ -16,9 +16,9 @@ draft-ietf-rats-ar4si-11, especially Sections 2.3.2 and 2.3.4.
 
 https://datatracker.ietf.org/doc/html/draft-ietf-rats-ar4si-11
 
-WG1 charter
+WG2 charter
 -----------
 
-FG-TIDA WG1, *Continuous and Dynamic Remote Attestation for Agentic AI*.
+FG-TIDA WG2, *Identity, Behaviour and Enforcement for Agentic AI*.
 
-https://fg-tida-wg1.github.io/wg1-cdra-charter/
+https://fg-tida-wg2.github.io/wg2-ibea-charter/

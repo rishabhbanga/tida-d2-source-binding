@@ -23,7 +23,7 @@ latex_documents = [
 # and the LaTeX cover (via \newcommand interpolation below). Edit here.
 cover_title    = 'TIDA D2 Source Binding'
 cover_series   = 'FG-TIDA New Work Item'
-cover_subject  = 'WG1 Deliverable 2 input'
+cover_subject  = 'WG2 Deliverable 2 input'
 cover_subtitle = 'Measured, asserted and not evaluated source-binding appraisal states'
 
 extensions = ['sphinxcontrib.httpdomain','sphinxcontrib.plantuml','sphinxcontrib.openapi', 'sphinx_copybutton']

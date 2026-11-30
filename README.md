@@ -1,6 +1,6 @@
 # TIDA D2 Source Binding
 
-WG1 Deliverable 2 contribution proposing testable appraisal cases for
+WG2 Deliverable 2 contribution proposing testable appraisal cases for
 **measured**, **asserted**, and **not evaluated** source binding in agent
 context.
 
@@ -10,7 +10,7 @@ independent source-binding Evidence. Case B defines the Evidence required from
 an isolated Attesting Environment: binding the exact content presented to the
 agent, the source resolved at retrieval, and the retrieval/runtime event.
 
-This is a proposed new-work-item contribution, not an adopted WG1 work item,
+This is a proposed new-work-item contribution, not an adopted WG2 work item,
 interoperable implementation, or claim of remote attestation by RBX Labs.
 
 ## Build and preview
@@ -29,12 +29,13 @@ build outputs and should not be committed.
 | Field | Value |
 | --- | --- |
 | Title | D2 input: Appraising source binding for agent context |
-| Target | WG1 — Continuous and Dynamic Remote Attestation for Agentic AI (CDRA) |
+| Target | WG2 — Identity, Behaviour and Enforcement for Agentic AI (IBEA) |
 | Author | Rishabh Banga, RBX Labs |
 | Technical input acknowledged | Wei Wu (@wwumit) |
 | Entry document | `src/doc/index.rst` |
-| DataTracker record | FG-TIDA-WG1-009 |
-| Submitted source commit | `0079ab4c14e0597f0a96633877b2406f41870ac4` |
+| DataTracker record | Contribution 132; working-group identifier correction pending |
+| Original submitted source commit | `0079ab4c14e0597f0a96633877b2406f41870ac4` |
+| WG2 correction commit | Use the full SHA of the correction commit when updating DataTracker |
 | Status | Submitted new-work-item contribution |
 
 Wei Wu (@wwumit) provided substantive technical input on the evidence-state

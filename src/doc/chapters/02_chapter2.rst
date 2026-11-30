@@ -1,131 +1,61 @@
+Result semantics
+================
 
-.. _chapter2:
+Separate state from verdict
+---------------------------
 
-Figures, tables and diagrams
-============================
+D2 should require the result to keep the evidence state separate from the
+appraisal verdict. The following names are illustrative; equivalent fields in
+the selected format are acceptable.
 
-This chapter demonstrates the visual elements you will use most in a
-specification: images, tables in two different styles, and diagrams generated
-from text. As before, read the rendered page, then open ``chapter2.rst`` to see
-the markup.
+``source_binding_state``
+    ``measured``, ``asserted`` or ``not evaluated``.
 
-Figures
--------
+``appraisal_verdict``
+    The Verifier's outcome under the selected profile and policy.
 
-A *figure* is an image with a caption. Put your image file in the top-level
-``images/`` folder and reference it with a relative path. The ``:width:`` option
-scales it to a share of the page width.
+``reason``
+    A machine-readable and human-readable explanation for the state and
+    verdict.
 
-.. figure:: ../images/components.png
-    :width: 90%
+``evidence_reference``
+    A reference to the Evidence used, when one exists.
 
-    A figure caption appears below the image and is numbered automatically.
+``content_binding``
+    The digest or equivalent identifier for the exact content presented.
 
-Use a single raster image (PNG) so the same file works in both the web pages and
-the PDF. Vector formats (SVG) look sharper on screen but need a separate PDF
-copy, so PNG keeps the template simple.
+``source_binding``
+    The source identity and resolution details covered by Evidence, when
+    supported.
 
-Tables
-------
+``event_binding``
+    The retrieval/runtime event to which the claim applies, when supported.
 
-Two table styles are available; pick whichever is easier for the content.
+``limitations``
+    Missing coverage, freshness, endorsement, profile or policy limits.
 
-A **list-table** is the easiest to edit: every cell is a bullet, so you never
-have to align columns by hand. Add or remove rows freely.
+Invariant
+---------
 
-.. list-table:: A simple list-table
-    :header-rows: 1
-    :widths: 30 70
+An Attestation Result with ``source_binding_state = asserted`` or ``not
+evaluated`` MUST NOT be emitted as ``measured``, regardless of whether the
+application supplied a plausible identifier or a local receipt.
 
-    * - Field
-      - Description
-    * - id
-      - The unique identifier.
-    * - name
-      - A human-readable name.
+Missing Evidence
+----------------
 
-A **grid-style table** can group rows under spanning headers, which is useful
-for mapping matrices. Its one rule: the cell text MUST line up under the ``=``
-and ``-`` border characters, or the build fails with "Malformed table". Edit it
-carefully, keeping each column within its width.
+A referenced Evidence item that is missing or cannot be retrieved is a
+validation failure in the measured path. It must not be reclassified as the
+valid asserted arm. Subject mismatch, source mismatch, tampering, staleness
+and missing endorsement remain distinguishable validation or policy
+conditions.
 
-.. table:: A grouped table
-    :class: longtable
+Relationship to existing formats
+---------------------------------
 
-    =================================  ============  ============  ============
-    **Rows**                           Column A      Column B      Column C
-    =================================  ============  ============  ============
-    **Group One**
-    ---------------------------------------------------------------------------
-    Item One                           X             X
-    Item Two                           X             X             X
-    ---------------------------------  ------------  ------------  ------------
-    **Group Two**
-    ---------------------------------------------------------------------------
-    Item Three                         X                           X
-    =================================  ============  ============  ============
-
-Diagrams
---------
-
-Diagrams are written as *text* and rendered to images at build time using
-PlantUML — so they stay editable, version-controlled, and consistent in style.
-This is a sequence diagram describing an interaction between three parties:
-
-.. uml::
-    :caption: A sequence diagram, written as text
-    :scale: 50%
-
-    hide footbox
-    actor "Actor" as actor
-    participant "Service A" as A
-    participant "Service B" as B
-
-    actor -> A: request()
-    activate A
-    A -> B: lookup(data)
-    B -->> A: result
-    A -->> actor: response
-    deactivate A
-
-The same ``.. uml::`` block draws many other diagram types. A *class diagram*,
-for example, is a convenient way to document a data model — the entities, their
-fields, and the relationships between them:
-
-.. uml::
-    :caption: A class diagram describing a data model
-    :scale: 50%
-
-    class EntityA {
-        string identifier;
-    }
-
-    class EntityB {
-        string field1;
-        date field2;
-        ...
-    }
-    EntityA o- EntityB
-
-    class EntityC {
-        string field1;
-        int field2;
-        date field3;
-        ...
-    }
-    EntityC -o EntityA
-
-    class EntityD {
-        byte[] data;
-        URL reference;
-    }
-    EntityA o-- "*" EntityD
-
-PlantUML can also draw use-case diagrams, activity diagrams, state machines and
-more — see https://plantuml.com for the full syntax.
-
-.. note::
-
-    Diagrams require PlantUML to be available at build time. The online build
-    (GitHub Pages) installs it automatically; for local builds see the project
-    CONTRIBUTING guide.
+The cases use the conceptual roles in RFC 9334: an Attesting Environment
+produces Evidence, a Verifier appraises it, and the Verifier emits Attestation
+Results for a Relying Party. The closest existing claim is ``sourced-data`` in
+draft-ietf-rats-ar4si-11, Section 2.3.4. That claim grades source
+trustworthiness; this proposal concerns binding exact presented content to the
+resolved source and retrieval event.

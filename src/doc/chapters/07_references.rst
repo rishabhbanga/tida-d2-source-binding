@@ -1,19 +1,24 @@
 References
-============
+==========
 
-[JSON Web Token]
-    IETF RFC 8725, *JSON Web Token Best Current Practices*,
-    
-    https://datatracker.ietf.org/doc/html/rfc8725
+RFC 9334
+--------
 
-[OpenAPI]
-    OpenAPI Specification v3.0.3 (2020),
-    
-    https://spec.openapis.org/oas/v3.0.3
+IETF, *The RATS Architecture*, RFC 9334, especially Sections 7.4 and 12.1.1.
 
-[WSQ]
-    NIST; FBI; *Los Alamos Natinal Laboratory.  Wavelet Scalar Quantization algorithm 2: PDF 2.0*,
-    
-    `https://www.nist.gov/system/files/documents/2020/09/03/11-wsq_bradley_brislawn_standard_ieee_iscs_-_19940530.pdf <https://www.nist.gov/system/files/documents/2020/09/03/11-wsq_bradley_brislawn_standard_ieee_iscs_-_19940530.pdf>`_
+https://www.rfc-editor.org/rfc/rfc9334
 
+AR4SI
+-----
 
+IETF, *Attestation Results for Secure Interactions*,
+draft-ietf-rats-ar4si-11, especially Sections 2.3.2 and 2.3.4.
+
+https://datatracker.ietf.org/doc/html/draft-ietf-rats-ar4si-11
+
+WG1 charter
+-----------
+
+FG-TIDA WG1, *Continuous and Dynamic Remote Attestation for Agentic AI*.
+
+https://fg-tida-wg1.github.io/wg1-cdra-charter/

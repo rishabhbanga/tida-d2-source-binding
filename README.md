@@ -1,39 +1,43 @@
-# TIDA Specification Template
+# TIDA D2 Source Binding
 
-<!-- Keep the two sections below in every repository created from this template. Once a work item is created, replace everything below the horizontal line with the metadata of the work item. -->
+WG1 Deliverable 2 contribution proposing testable appraisal cases for
+**measured**, **asserted**, and **not evaluated** source binding in agent
+context.
 
-## Propose a new work item
+The paired cases keep source-binding evidence state separate from the
+appraisal verdict. Case A covers an application-supplied identifier without
+independent source-binding Evidence. Case B defines the Evidence required from
+an isolated Attesting Environment: binding the exact content presented to the
+agent, the source resolved at retrieval, and the retrieval/runtime event.
 
-Want to propose a new work item (NWI) to FG-TIDA? Follow the procedure in the contribution guide: https://fg-tida.github.io/.github/#new
+This is a proposed new-work-item contribution, not an adopted WG1 work item,
+interoperable implementation, or claim of remote attestation by RBX Labs.
 
-## Contribute to this work item
+## Build and preview
 
-Contributions to the work of a Working Group are possible once a work item has been adopted by that Working Group and its official repository has been created. The instructions are in the contribution guide: https://fg-tida.github.io/.github/#existing
+```bash
+python3 -m pip install -r requirements.txt
+sphinx-build -b html src/doc target/html
+open target/html/index.html
+```
 
-Anything you contribute is offered as input to the Working Group's work and may be incorporated into its deliverables. Participation follows the ITU-T and FG-TIDA participation, conduct, and IPR rules.
+The document entry point is `src/doc/index.rst`. Generated HTML and PDF are
+build outputs and should not be committed.
 
----
-
-## About this template
-
-*When a work item is created from this template, replace this whole section with the metadata of the work item (see the skeleton below), a short description, and the link to its published site.*
-
-This is the shared TIDA specification template: one source that builds a modern web page and a print-ready PDF, with support for diagrams and auto-generated API references. The pages below are produced by this repository, so they double as the template's documentation.
-
-**See the template live:** [Web page](https://fg-tida.github.io/spec-template/) · [PDF](https://fg-tida.github.io/spec-template/specification.pdf)
-
-The document sources are in `src/doc/` (front matter in `index.rst`, chapters in `chapters/`). To modify the template or to learn how to build and preview it, see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Built with [CUTEspecs](https://github.com/cutespecs/cutespecs).
-
-### Metadata skeleton for your work item
+## Submission metadata
 
 | Field | Value |
 | --- | --- |
-| Title | |
-| Acronym | |
-| Authors | |
-| Working Group | |
-| DataTracker record | |
-| Status | |
-| Published site | |
+| Title | D2 input: Appraising source binding for agent context |
+| Target | WG1 — Continuous and Dynamic Remote Attestation for Agentic AI (CDRA) |
+| Author | Rishabh Banga, RBX Labs |
+| Entry document | `src/doc/index.rst` |
+| DataTracker record | Pending submission |
+| Status | Draft new-work-item contribution |
+
+## References
+
+- [FG-TIDA contribution guide](https://fg-tida.github.io/.github/#new)
+- [FG-TIDA specification template](https://github.com/FG-TIDA/spec-template)
+- [RFC 9334 — The RATS Architecture](https://www.rfc-editor.org/rfc/rfc9334)
+- [draft-ietf-rats-ar4si-11](https://datatracker.ietf.org/doc/html/draft-ietf-rats-ar4si-11)

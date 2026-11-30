@@ -1,76 +1,65 @@
+Test vectors and recomputation
+==============================
 
-.. _chapter3:
+Vector set
+----------
 
-============================
-Organising a large document
-============================
+The reference set should be byte-stable and pinned by a digest. Each vector
+uses the same canonical content and presentation unless the vector explicitly
+mutates one binding.
 
-As a specification grows, you will want to split it across several source files.
-Sphinx offers two mechanisms, and they produce **different results in the
-navigation sidebar** — so it matters which you choose.
+.. list-table:: Source-binding vectors
+   :header-rows: 1
 
-toctree
--------
+   * - ID
+     - Mutation
+     - Expected state
+     - Expected result
+   * - SB-01
+     - Valid Evidence binds exact content, resolved source and retrieval event; endorsements and freshness validate.
+     - measured
+     - Acceptance depends on profile and policy.
+   * - SB-02
+     - Application-supplied source identifier and local receipt only.
+     - asserted
+     - Unresolved; MUST NOT claim measured.
+   * - SB-03
+     - No source-binding appraisal performed.
+     - not evaluated
+     - Unresolved; MUST NOT claim measured.
+   * - SB-04
+     - Referenced Evidence item is missing or cannot be retrieved.
+     - validation failure
+     - Reject; MUST NOT downgrade to asserted.
+   * - SB-05
+     - Evidence subject/content digest does not match the presented content.
+     - validation failure
+     - Reject.
+   * - SB-06
+     - Evidence names a different source from the claimed/resolved source.
+     - validation failure
+     - Reject.
+   * - SB-07
+     - Source reference or Evidence is tampered with.
+     - validation failure
+     - Reject, fail closed.
+   * - SB-08
+     - Evidence is stale, outside freshness policy or lacks required endorsement.
+     - validation failure or policy-indeterminate
+     - Reject or unresolved under the selected policy; never silently accept as measured.
 
-A ``toctree`` links to other files as *separate pages*, each with its own entry
-in the navigation sidebar. This is how the chapters of this document are joined
-together (see ``index.rst``).
+Recomputation requirements
+--------------------------
 
-You write it like this, listing each sub-page (without the ``.rst`` extension):
+An implementation should provide:
 
-.. code-block:: rst
+* byte-stable fixtures and a pinned repository commit or release digest;
+* a documented verification procedure executable step by step;
+* two independent verifier implementations, or an agreed conformance oracle,
+  compared for parity; and
+* an output record preserving the input vector, selected profile, Evidence
+  reference, evidence state, appraisal verdict, reason and limitations.
 
-    .. toctree::
-
-        _part1
-        _part2
-
-Each listed file becomes its own page. In the sidebar, the parent gets an
-**expand arrow** and the sub-pages appear nested beneath it. The reader clicks
-through to a separate page for each part.
-
-include
--------
-
-An ``include`` pastes another file's content directly into the current page, as
-if you had typed it there. The result is a **single continuous page** with no
-extra sidebar entries and no expand arrow.
-
-You write it like this, giving the path to each fragment:
-
-.. code-block:: rst
-
-    .. include:: _part1.rst
-
-    .. include:: _part2.rst
-
-Use it to break one long chapter into smaller source files — for example, so
-several authors can edit different parts without touching the same file — while
-the reader still sees one seamless chapter.
-
-Two rules keep includes working:
-
-- **Name included fragments with a leading underscore** (for example
-  ``_part1.rst``) so the build skips them as standalone pages.
-- **Demote the headings inside a fragment by one level.** The chapter title uses
-  ``=`` underlines; a heading inside an included fragment must use ``-`` so it
-  becomes a *section* of the chapter rather than a new chapter of its own.
-
-Which to use
-------------
-
-.. important::
-
-    Because the two approaches look different in the sidebar, mixing them makes
-    the navigation inconsistent. **Pick one and use it throughout your
-    document.** This template recommends the ``include`` approach: it keeps each
-    chapter on a single page with a clean, uniform sidebar, and lets you still
-    split the source into manageable files. Chapters 4, 5 and 6 of this template
-    are all built with ``include``.
-
-.. tip::
-
-    A change to an *included* file does not always trigger a rebuild of the page
-    that includes it. If an edit does not appear, rebuild fully — the project
-    ``CONTRIBUTING`` guide explains how, and the live-preview helper is already configured to
-    do this for you.
+The negative vectors should represent a substantial fraction of the set and
+remain distinguishable. The purpose is to prevent a verifier from silently
+converting an asserted source identifier into a measured source relationship.

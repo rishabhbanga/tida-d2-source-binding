@@ -58,6 +58,16 @@ Authors
       - RBX Labs
       - https://rbx-labs.io/
 
+Acknowledgment
+--------------
+
+The contribution benefited from Wei Wu's (@wwumit) technical review and
+clarification of the distinction between measured, asserted and not evaluated
+source-binding states, the separation of evidence state from appraisal
+verdict, and the treatment of missing referenced Evidence as a validation
+failure. This acknowledgment records substantive input without asserting
+co-authorship.
+
 Keywords
 --------
 

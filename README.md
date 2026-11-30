@@ -31,9 +31,16 @@ build outputs and should not be committed.
 | Title | D2 input: Appraising source binding for agent context |
 | Target | WG1 — Continuous and Dynamic Remote Attestation for Agentic AI (CDRA) |
 | Author | Rishabh Banga, RBX Labs |
+| Technical input acknowledged | Wei Wu (@wwumit) |
 | Entry document | `src/doc/index.rst` |
-| DataTracker record | Pending submission |
-| Status | Draft new-work-item contribution |
+| DataTracker record | FG-TIDA-WG1-009 |
+| Submitted source commit | `0079ab4c14e0597f0a96633877b2406f41870ac4` |
+| Status | Submitted new-work-item contribution |
+
+Wei Wu (@wwumit) provided substantive technical input on the evidence-state
+distinction, separate appraisal verdict, and validation-failure semantics.
+The formal author of this contribution remains Rishabh Banga; the
+acknowledgment does not assert co-authorship.
 
 ## References
 
